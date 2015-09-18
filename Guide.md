@@ -1,8 +1,10 @@
-1. npm install donejs -g
+## Setup
 
-2. donejs init 
+> npm install donejs -g
 
-	A. donejs develop
+> donejs init 
+
+> donejs develop
 
 3. Add bootstrap
 
