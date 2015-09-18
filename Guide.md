@@ -1,46 +1,46 @@
 ## Setup
 
-### Install donejs
+#### Install donejs
 
 > npm install donejs -g
 
-### Create a new project
+#### Create a new project
 
 > donejs init 
 
-### Start the donejs server
+#### Start the donejs server
 
 > donejs develop
 
 ## Add bootstrap and checkout live-reload
 
-### Install bootstrap
+#### Install bootstrap
 
 > npm install bootstrap --save
    
-### Add it to your page
+#### Add it to your page
 
 ```
 <can-import from="bootstrap/......!">
 ```
 
-### Add some HTML that uses it
+#### Add some HTML that uses it
 
 ```
 <div class="container"><class ='row'> Hello World
 ```
 
-### Show live-reload awesomeness
+#### Show live-reload awesomeness
 
 Make some changes and see stuff updates.  Talk about how live-reload even works on the server!!!
 
 ## Setup Basic Routing
 
-### Generate Home Component 
+#### Generate Home Component 
 
-### Generate chat-messages component
+#### Generate chat-messages component
 
-### Set up navigation between components.
+#### Set up navigation between components.
 
 1. Add link on homepage
 
@@ -62,15 +62,15 @@ Make some changes and see stuff updates.  Talk about how live-reload even works 
 
 ## Complete the messages page
 
-### Generate Message model
+#### Generate Message model
 
 `url: http://donechat.herokuapp.com`
 
-### Use Message model
+#### Use Message model
 
 `<message-model get-list="{}"/>` and copy template.
 
-### Create messages
+#### Create messages
 
 1. add html, and (enter) event handler
 2. import Message model in messages.js
@@ -80,11 +80,11 @@ Make some changes and see stuff updates.  Talk about how live-reload even works 
 
 ## Make it work real-time
 
-### Add configuration. 
+#### Add configuration. 
 
 (steal-socket.io?)
 
-### Update Message model
+#### Update Message model
 
 Change `model/message.js` to
 
@@ -95,7 +95,7 @@ Change `model/message.js` to
 
 ## Make homepage
 
-### Add tabs
+#### Add tabs
 
 > npm install bit-tabs --save
 
@@ -111,7 +111,7 @@ Add to page:
 <bit-tabs> ....
 ```
 
-### Talk about cool stuff
+#### Talk about cool stuff
 
 1. Server Side Rendering
 2. Fall through caching
@@ -121,11 +121,11 @@ Add to page:
 
 ## Show off build locally.
 
-### Run build
+#### Run build
 
-### Set to production.
+#### Set to production.
 
-### Show bundles loading progressively
+#### Show bundles loading progressively
 
 ## Show off div-shot 
 
