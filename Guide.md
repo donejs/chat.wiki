@@ -8,9 +8,9 @@
 
    A. npm install bootstrap --save
    
-   B. <can-import from="bootstrap/......!">
+   B. `<can-import from="bootstrap/......!">`
 
-   C. <div class="container"><class ='row'> ? Hello World
+   C. `<div class="container"><class ='row'>` ? Hello World
 
    D. Show live-reload awesomeness
 
@@ -27,7 +27,7 @@
 7. Complete the messages page
 
 	A. Generate Message-model ... http://donechat.herokuapp.com
-	B. <message-model get-list="{}"/> and copy template.
+	B. `<message-model get-list="{}"/>` and copy template.
 	C. Create messages
 		a. add html, and (enter) event handler
 		b. import Message model in messages.js
