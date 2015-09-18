@@ -61,7 +61,11 @@
 12. NW.js and Cordova builds
 
 	A. Install stuff
+
 	B. Update build script
+
 	C. Create app.html
+
 	D. Run build 
+
 	E. Open places ...
