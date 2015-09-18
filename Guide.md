@@ -1,32 +1,64 @@
 ## Setup
 
+### Install donejs
+
 > npm install donejs -g
+
+### Create a new project
 
 > donejs init 
 
+### Start the donejs server
+
 > donejs develop
 
-3. Add bootstrap
+## Add bootstrap and checkout live-reload
 
-   A. npm install bootstrap --save
+### Install bootstrap
+
+> npm install bootstrap --save
    
-   B. `<can-import from="bootstrap/......!">`
+### Add it to your page
 
-   C. `<div class="container"><class ='row'>` ? Hello World
+```
+<can-import from="bootstrap/......!">
+```
 
-   D. Show live-reload awesomeness
+### Add some HTML that uses it
 
-4. Generate Home Component 
+```
+<div class="container"><class ='row'> Hello World
+```
 
-5. Generate chat-messages
+### Show live-reload awesomeness
 
-6. Navigate between components.
+Make some changes and see stuff updates.  Talk about how live-reload even works on the server!!!
 
-	A.  Add link on homepage
+## Setup Basic Routing
 
-	B.  Add link on chat page
+### Generate Home Component 
 
-	C.  route('/:page', { page: 'home' });
+### Generate chat-messages component
+
+### Set up navigation between components.
+
+1. Add link on homepage
+
+  ```
+  <a can-href
+  ```
+
+2. Add link on chat page
+
+  ```
+  <a can-href
+  ```
+
+3. Add routes
+
+  ```
+  route('/:page', { page: 'home' });
+  ```
 
 7. Complete the messages page
 
