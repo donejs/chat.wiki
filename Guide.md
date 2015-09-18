@@ -207,13 +207,20 @@ if(typeof io === 'function') {
 Import:
 
 ```
-<can-import ...>
+<can-import from="bit-tabs/unstyled" />
 ```
 
 Add to page:
 
 ```
-<bit-tabs> ....
+<bit-tabs tabs-class="nav nav-tabs">
+  <bit-panel title="CanJS">
+    CanJS provides the MV*
+  </bit-panel>
+  <bit-panel title="StealJS">
+    StealJS provides the infrastructure.
+  </bit-panel>
+</bit-tabs>
 ```
 
 #### Talk about cool stuff
