@@ -21,13 +21,17 @@
 6. Navigate between components.
 
 	A.  Add link on homepage
+
 	B.  Add link on chat page
+
 	C.  route('/:page', { page: 'home' });
 
 7. Complete the messages page
 
 	A. Generate Message-model ... http://donechat.herokuapp.com
+
 	B. `<message-model get-list="{}"/>` and copy template.
+
 	C. Create messages
 		a. add html, and (enter) event handler
 		b. import Message model in messages.js
