@@ -60,46 +60,84 @@ Make some changes and see stuff updates.  Talk about how live-reload even works 
   route('/:page', { page: 'home' });
   ```
 
-7. Complete the messages page
+## Complete the messages page
 
-	A. Generate Message-model ... http://donechat.herokuapp.com
+### Generate Message model
 
-	B. `<message-model get-list="{}"/>` and copy template.
+`url: http://donechat.herokuapp.com`
 
-	C. Create messages
-		a. add html, and (enter) event handler
-		b. import Message model in messages.js
-		c. Add send method 
+### Use Message model
 
-8. Make it work real-time
-	1.  Add configuration. (steal-socket.io?)
-	2.  Add message.js model hookup.
+`<message-model get-list="{}"/>` and copy template.
 
-9. Make homepage
-	1.  import bit-tabs
-	2.  edit HTML
+### Create messages
 
-	3. Fall through caching
-	4. Inline caching?
-	5. Server Side Rendering
+1. add html, and (enter) event handler
+2. import Message model in messages.js
+3. Add send method 
+4. Talk about set logic
 
 
-10. Show off build locally.
+## Make it work real-time
 
-11. Show off div-shot 
-	A. Paste config in 
-	B. Run `donejs deploy`
-	C. Add http://donejs-chat.divshot.io to <script src and to envs.server-production.baseURL
-	D. Show off 
+### Add configuration. 
 
-12. NW.js and Cordova builds
+(steal-socket.io?)
 
-	A. Install stuff
+### Update Message model
 
-	B. Update build script
+Change `model/message.js` to
 
-	C. Create app.html
+```
 
-	D. Run build 
+```
 
-	E. Open places ...
+
+## Make homepage
+
+### Add tabs
+
+> npm install bit-tabs --save
+
+Import:
+
+```
+<can-import ...>
+```
+
+Add to page:
+
+```
+<bit-tabs> ....
+```
+
+### Talk about cool stuff
+
+1. Server Side Rendering
+2. Fall through caching
+3. Inline caching
+4. Request combining
+
+
+## Show off build locally.
+
+### Run build
+
+### Set to production.
+
+### Show bundles loading progressively
+
+## Show off div-shot 
+
+1. Paste config in 
+2. Run `donejs deploy`
+3. Add http://donejs-chat.divshot.io to <script src and to envs.server-production.baseURL
+4. Show off 
+
+## NW.js and Cordova builds
+
+1. Install stuff
+2. Update build script
+3. Create app.html
+4. Run build 
+5. Open applications ...
