@@ -128,7 +128,7 @@ route('/:page', { page: 'home' });
         {{#if isPending}}
           Loading...
         {{else}}
-          <chat-messages></chat-messages>
+          <chat-messages/>
         {{/if}}
       </can-import>
       {{/case}}
@@ -138,7 +138,7 @@ route('/:page', { page: 'home' });
         {{#if isPending}}
           Loading...
         {{else}}
-          <chat-home page="{page}"></chat-home>
+          <chat-home/>
         {{/if}}
       </can-import>
       {{/default}}
