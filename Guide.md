@@ -6,29 +6,21 @@
 
 #### Create a new project
 
-```
 > donejs init donejs-chat
-```
 
 Then go into the application folder
 
-```
 > cd donejs-chat
-```
 
 #### Start the donejs server
 
-```
 > donejs develop
-```
 
 ## Add bootstrap and checkout live-reload
 
 #### Install bootstrap
 
-```
 > npm install bootstrap --save
-```
 
 #### Add it to your page
 
