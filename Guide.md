@@ -36,7 +36,6 @@ Change `index.stache` to:
     {{asset "css"}}
   </head>
   <body>
-    <can-import from="can/view/href/" />
     <can-import from="bootstrap/less/bootstrap.less!" />
     <can-import from="donejs-chat/styles.less!" />
     <can-import from="donejs-chat/app" as="viewModel" />
@@ -93,7 +92,7 @@ Make some changes and see stuff updates.  Talk about how live-reload even works 
     h1.page-header { margin-top: 0; }
   </style>
   <template>
-    <can-import from="donejs-chat/models/message" />
+    <can-import from="can/view/href/" />
     <h1 class="page-header text-center">
         <img src="http://donejs.com/static/img/donejs-logo-white.svg" alt="DoneJS logo" />
         <br>Chat
@@ -105,17 +104,52 @@ Make some changes and see stuff updates.  Talk about how live-reload even works 
 ```
 
 
-2. Add link on chat page
+2. Add link on chat page (`messages/messages.stache`)
 
-  ```
-  <h5><a can-href="{ page='home' }">Home</a></h5>
-  ```
+```html
+<can-import from="can/view/href/" />
+<h5><a can-href="{ page='home' }">Home</a></h5>
+<p>{{message}}</p>
+```
 
 3. Add route in `app.js`
 
-  ```
-  route('/:page', { page: 'home' });
-  ```
+```js
+route('/:page', { page: 'home' });
+```
+
+4. Load dynamically in `index.stache`
+
+
+```html
+<div class="container">
+  <div class="row">
+    <div class="col-sm-8 col-sm-offset-2">
+    {{#switch page}}
+      {{#case 'chat'}}
+      <can-import from="donejs-chat/messages/">
+        {{#if isPending}}
+          Loading...
+        {{else}}
+          <chat-messages></chat-messages>
+        {{/if}}
+      </can-import>
+      {{/case}}
+
+      {{#default}}
+      <can-import from="donejs-chat/home.component!">
+        {{#if isPending}}
+          Loading...
+        {{else}}
+          <chat-home page="{page}"></chat-home>
+        {{/if}}
+      </can-import>
+      {{/default}}
+    {{/switch}}
+    </div>
+  </div>
+</div>
+```
 
 ## Complete the messages page
 
