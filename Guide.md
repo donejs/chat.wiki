@@ -237,7 +237,11 @@ export default Component.extend({
 
 ## Make it work real-time
 
-Add to `src/models/messages.js`
+```
+> npm install socket.io-client
+```
+
+Add to `src/models/message.js`
 
 ```js
 import io from 'socket.io-client';
@@ -253,7 +257,29 @@ if(typeof io === 'function') {
 
 #### Add configuration. 
 
-(steal-socket.io?)
+```js
+"map": {
+  "socket.io-client": "socket.io-client/socket.io"
+},
+"envs": {
+  "server-development": {
+    "map": {
+      "socket.io-client/socket.io": "@empty"
+    }
+  },
+  "server-production": {
+    "baseURL": "https://donejs-chat.divshot.io/",
+    "map": {
+      "socket.io-client/socket.io": "@empty"
+    }
+  }
+},
+"meta": {
+  "socket.io-client/socket.io": {
+    "format": "global"
+  }
+}
+```
 
 ## Make homepage
 
