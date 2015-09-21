@@ -122,8 +122,7 @@ route('/:page', { page: 'home' });
 <div class="container">
   <div class="row">
     <div class="col-sm-8 col-sm-offset-2">
-    {{#switch page}}
-      {{#case 'chat'}}
+    {{#eq page 'chat'}}
       <can-import from="donejs-chat/messages/">
         {{#if isPending}}
           Loading...
@@ -131,9 +130,7 @@ route('/:page', { page: 'home' });
           <chat-messages/>
         {{/if}}
       </can-import>
-      {{/case}}
-
-      {{#default}}
+    {{else}}
       <can-import from="donejs-chat/home.component!">
         {{#if isPending}}
           Loading...
@@ -141,8 +138,7 @@ route('/:page', { page: 'home' });
           <chat-home/>
         {{/if}}
       </can-import>
-      {{/default}}
-    {{/switch}}
+    {{/eq}}
     </div>
   </div>
 </div>
