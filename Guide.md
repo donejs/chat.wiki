@@ -18,14 +18,18 @@ Then go into the application folder
 
 #### Start the donejs server
 
+```
 > donejs develop
+```
 
 ## Add bootstrap and checkout live-reload
 
 #### Install bootstrap
 
+```
 > npm install bootstrap --save
-   
+```
+
 #### Add it to your page
 
 Change `index.stache` to:
