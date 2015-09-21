@@ -286,13 +286,13 @@ if(typeof io === 'function') {
 
 Import:
 
-```
+```html
 <can-import from="bit-tabs/unstyled" />
 ```
 
 Add to page:
 
-```
+```html
 <bit-tabs tabs-class="nav nav-tabs">
   <bit-panel title="CanJS">
     CanJS provides the MV*
@@ -315,9 +315,11 @@ Add to page:
 
 #### Run build
 
-> donejs build
+> node build
 
 #### Set to production.
+
+Close the old server and run
 
 > NODE_ENV=production donejs start
 
@@ -352,10 +354,80 @@ Add to page:
 3. Add http://donejs-chat.divshot.io to <script src and to envs.server-production.baseURL
 4. Show off 
 
-## NW.js and Cordova builds
+## Desktop and mobile apps
 
-1. Install stuff
-2. Update build script
-3. Create app.html
-4. Run build 
-5. Open applications ...
+### Cordova
+
+Update `build.js` to:
+
+```js
+var stealTools = require("steal-tools");
+
+var buildPromise = stealTools.build({
+  config: __dirname + "/package.json!npm"
+}, {
+  bundleAssets: {
+    infer: false
+  }
+});
+
+var cordovaOptions = {
+  buildDir: "./build/cordova",
+  id: "com.donejs.chat",
+  name: "DoneJS chat",
+  platforms: ["ios"],
+  index: __dirname + "/app.html",
+  glob: [
+    "node_modules/steal/steal.production.js"
+  ]
+};
+
+var stealCordova = require("steal-cordova")(cordovaOptions);
+
+// Check if the cordova option is passed.
+var buildCordova = process.argv.indexOf("cordova") > 0;
+
+if(buildCordova) {
+  buildPromise.then(stealCordova.build).then(stealCordova.ios.emulate);
+}
+```
+
+Then run
+
+> npm install ios-sim -g
+> node build cordova
+
+### NW.js
+
+Add to `build.js`:
+
+```js
+var nwOptions = {
+  buildDir: "./build",
+  platforms: ["osx"],
+  files: [
+    "package.json",
+    "app.html",
+    "node_modules/steal/steal.production.js"
+  ],
+  version: "0.12.3"
+};
+
+var stealNw = require("steal-nw");
+
+// Check if the cordova option is passed.
+var buildNW = process.argv.indexOf("nw") > 0;
+
+if(buildNW) {
+  buildPromise = buildPromise.then(function(buildResult){
+    console.log("NW")
+    stealNw(nwOptions, buildResult);
+  });
+}
+```
+
+Then run
+
+> node build nw
+> cd build/donejs-chat/osx64
+> open donejs-chat.app
