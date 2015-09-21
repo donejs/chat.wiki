@@ -78,9 +78,25 @@ Make some changes and see stuff updates.  Talk about how live-reload even works 
 
 1. Add link to `chat-home`
 
-  ```
-  <a can-href="{ page='chat' }" class="btn btn-primary btn-block" (click)="{chat}">Start chat</a>
-  ```
+```html
+<can-component tag="chat-home">
+  <style type="less">
+    display: block;
+
+    h1.page-header { margin-top: 0; }
+  </style>
+  <template>
+    <can-import from="donejs-chat/models/message" />
+    <h1 class="page-header text-center">
+        <img src="http://donejs.com/static/img/donejs-logo-white.svg" alt="DoneJS logo" />
+        <br>Chat
+    </h1>
+
+    <a can-href="{ page='chat' }" class="btn btn-primary btn-block btn-lg" (click)="{chat}">Start chat</a>
+  </template>
+</can-component>
+```
+
 
 2. Add link on chat page
 
@@ -186,7 +202,7 @@ Add to `src/models/messages.js`
 import io from 'socket.io-client';
 
 if(typeof io === 'function') {
-  const socket = io();
+  const socket = io('http://donejs-chat.herokuapp.com');
 
   socket.on('messages created', order => messageConnection.createInstance(order));
   socket.on('messages updated', order => messageConnection.updateInstance(order));
