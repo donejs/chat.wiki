@@ -395,6 +395,7 @@ if(buildCordova) {
 Then run
 
 > npm install ios-sim -g
+
 > node build cordova
 
 ### NW.js
@@ -429,5 +430,7 @@ if(buildNW) {
 Then run
 
 > node build nw
+
 > cd build/donejs-chat/osx64
+
 > open donejs-chat.app
