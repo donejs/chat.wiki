@@ -7,16 +7,14 @@
 #### Create a new project
 
 ```
-> mkdir chat
-> cd chat
-> donejs init 
+> donejs init donejs-chat
 ```
 
-Then give the following for the options:
+Then go into the application folder
 
-> Project name: donejs-chat
-
-
+```
+> donejs init donejs-chat
+```
 #### Start the donejs server
 
 > donejs develop
