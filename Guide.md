@@ -95,7 +95,7 @@ Make some changes and see stuff updates.  Talk about how live-reload even works 
         <br>Chat
     </h1>
 
-    <a can-href="{ page='chat' }" class="btn btn-primary btn-block btn-lg" (click)="{chat}">Start chat</a>
+    <a can-href="{ page='chat' }" class="btn btn-primary btn-block btn-lg">Start chat</a>
   </template>
 </can-component>
 ```
