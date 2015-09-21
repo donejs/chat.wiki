@@ -6,9 +6,11 @@
 
 #### Create a new project
 
+```
 > mkdir chat
 > cd chat
 > donejs init 
+```
 
 Then give the following for the options:
 
