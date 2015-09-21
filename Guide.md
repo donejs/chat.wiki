@@ -13,8 +13,9 @@
 Then go into the application folder
 
 ```
-> donejs init donejs-chat
+> cd donejs-chat
 ```
+
 #### Start the donejs server
 
 > donejs develop
