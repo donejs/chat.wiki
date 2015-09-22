@@ -442,7 +442,6 @@ var buildNW = process.argv.indexOf("nw") > 0;
 
 if(buildNW) {
   buildPromise = buildPromise.then(function(buildResult){
-    console.log("NW")
     stealNw(nwOptions, buildResult);
   });
 }
