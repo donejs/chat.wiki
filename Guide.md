@@ -247,7 +247,7 @@ export default Component.extend({
 ## Make it work real-time
 
 ```
-> npm install socket.io-client
+> npm install socket.io-client --save
 ```
 
 Add to `src/models/message.js`
