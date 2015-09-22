@@ -421,6 +421,18 @@ Then run
 
 ### NW.js
 
+Update your `package.json`:
+
+```js
+"main": "app.html",
+...
+"window": {
+  "width": 1060,
+  "height": 625,
+  "toolbar": false
+}
+```
+
 Add to `build.js`:
 
 ```js
