@@ -384,6 +384,24 @@ if(platform.isCordova || platform.isNW) {
 export default baseUrl;
 ```
 
+Update `src/models/message.js` with:
+
+```js
+import baseUrl from '../service-base-url';
+
+...
+
+export const messageConnection = superMap({
+  url: baseUrl + '/api/messages',
+  idProp: 'id',
+  Map: Message,
+  List: Message.List,
+  name: 'message'
+});
+
+...
+```
+
 Update `build.js` to:
 
 ```js
