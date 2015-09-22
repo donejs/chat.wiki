@@ -315,6 +315,15 @@ Add to page:
 </bit-tabs>
 ```
 
+Add some styles:
+
+```css
+bit-panel {
+    display: block;
+    padding: 10px;
+}
+```
+
 #### Talk about cool stuff
 
 1. Server Side Rendering
