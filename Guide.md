@@ -484,6 +484,18 @@ if(buildNW) {
 }
 ```
 
+Add to app.js
+
+```
+import platform from "steal-platform"
+```
+
+```
+if(platform.isCordova || platform.isNW) {
+ route.defaultBinding = "hashchange";
+}
+```
+
 Then run
 
 > node build nw
