@@ -370,6 +370,20 @@ Close the old server and run
 
 ### Cordova
 
+Create `src/service-base-url.js` with this content:
+
+```js
+import platform from "steal-platform";
+
+let baseUrl = '';
+
+if(platform.isCordova || platform.isNW) {
+  baseUrl = 'http://donejs-chat.herokuapp.com';
+}
+
+export default baseUrl;
+```
+
 Update `build.js` to:
 
 ```js
