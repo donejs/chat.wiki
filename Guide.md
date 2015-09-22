@@ -401,6 +401,8 @@ First create an `app.html` file that looks like:
 
 ### Cordova
 
+Make sure all platform SDKs like XCode (for iOS) and the Android SDK are installed.
+
 Update `build.js` to:
 
 ```js
