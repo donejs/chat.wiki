@@ -175,6 +175,25 @@ In `src/messages/messages.stache`:
 </message-model>
 ```
 
+alternate:
+
+```html
+<can-import from="donejs-chat/models/message" />
+<h5><a can-href="{ page='home' }">Home</a></h5>
+<message-model get-list="{}" class="list-group">
+  {{#each ./value}}
+    <a class="list-group-item">
+      <h4 class="list-group-item-heading">{{name}}</h4>
+      <p class="list-group-item-text">{{message}}</p>
+    </a>
+  {{else}}
+    <a class="list-group-item">
+      <h4 class="list-group-item-heading">No messages</h4>
+    </a>
+  {{/each}}
+</message-model>
+```
+
 #### Create messages
 
 1. add html, and (enter) event handler
