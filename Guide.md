@@ -379,38 +379,6 @@ Close the old server and run
 
 ### Cordova
 
-Create `src/service-base-url.js` with this content:
-
-```js
-import platform from "steal-platform";
-
-let baseUrl = '';
-
-if(platform.isCordova || platform.isNW) {
-  baseUrl = 'http://donejs-chat.herokuapp.com';
-}
-
-export default baseUrl;
-```
-
-Update `src/models/message.js` with:
-
-```js
-import baseUrl from '../service-base-url';
-
-...
-
-export const messageConnection = superMap({
-  url: baseUrl + '/api/messages',
-  idProp: 'id',
-  Map: Message,
-  List: Message.List,
-  name: 'message'
-});
-
-...
-```
-
 Update `build.js` to:
 
 ```js
