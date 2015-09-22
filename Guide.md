@@ -348,6 +348,8 @@ Close the old server and run
 
 ## Show off div-shot 
 
+0. Create Divshot application, install the CLI tool and log in
+
 1. Paste config in 
 
 ```js
