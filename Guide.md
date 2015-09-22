@@ -377,6 +377,17 @@ Close the old server and run
 
 ## Desktop and mobile apps
 
+First create an `app.html` file that looks like:
+
+```html
+<html>
+<head><title>DoneJS chat</title></head>
+<body>
+<script load-bundles env="cordova-production" src="node_modules/steal/steal.production.js" main="donejs-chat/index.stache!done-autorender"></script>
+</body>
+</html>
+```
+
 ### Cordova
 
 Update `build.js` to:
