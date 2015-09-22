@@ -350,6 +350,14 @@ Close the old server and run
 
 0. Create Divshot application, install the CLI tool and log in
 
+```
+> npm install -g divshot-cli
+```
+
+```
+> divshot login
+```
+
 1. Paste config in 
 
 ```js
