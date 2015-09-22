@@ -419,6 +419,7 @@ var cordovaOptions = {
   id: "com.donejs.chat",
   name: "DoneJS chat",
   platforms: ["ios"],
+  plugins: ["cordova-plugin-transport-security"],
   index: __dirname + "/app.html",
   glob: [
     "node_modules/steal/steal.production.js"
