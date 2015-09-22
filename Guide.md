@@ -381,6 +381,7 @@ Close the old server and run
 }
 ```
 
+1. Run `node build` again.
 2. Run `donejs deploy`
 3. Add http://donejs-chat.divshot.io to <script src and to envs.server-production.baseURL
 4. Show off 
