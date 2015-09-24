@@ -285,7 +285,8 @@ if(typeof io === 'function') {
 },
 "meta": {
   "socket.io-client/socket.io": {
-    "format": "global"
+    "format": "global",
+    "exports": "io"
   }
 }
 ```
