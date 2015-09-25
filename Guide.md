@@ -247,48 +247,19 @@ export default Component.extend({
 ## Make it work real-time
 
 ```
-> npm install socket.io-client --save
+> npm install steal-socket.io --save
 ```
 
 Add to `src/models/message.js`
 
 ```js
-import io from 'socket.io-client';
+import io from 'steal-socket.io';
 
-if(typeof io === 'function') {
-  const socket = io('http://donejs-chat.herokuapp.com');
+const socket = io('http://donejs-chat.herokuapp.com');
 
-  socket.on('messages created', order => messageConnection.createInstance(order));
-  socket.on('messages updated', order => messageConnection.updateInstance(order));
-  socket.on('messages removed', order => messageConnection.destroyInstance(order));
-}
-```
-
-#### Add configuration. 
-
-```js
-"map": {
-  "socket.io-client": "socket.io-client/socket.io"
-},
-"envs": {
-  "server-development": {
-    "map": {
-      "socket.io-client/socket.io": "@empty"
-    }
-  },
-  "server-production": {
-    "baseURL": "https://donejs-chat.divshot.io/",
-    "map": {
-      "socket.io-client/socket.io": "@empty"
-    }
-  }
-},
-"meta": {
-  "socket.io-client/socket.io": {
-    "format": "global",
-    "exports": "io"
-  }
-}
+socket.on('messages created', order => messageConnection.createInstance(order));
+socket.on('messages updated', order => messageConnection.updateInstance(order));
+socket.on('messages removed', order => messageConnection.destroyInstance(order));
 ```
 
 ## Make homepage
@@ -377,6 +348,15 @@ Close the old server and run
           }
         }
       }
+    }
+  }
+},
+...
+"system": {
+  ...
+  "envs": {
+    "server-production": {
+      "baseURL": "https://donejs-chat.divshot.io/"
     }
   }
 }
